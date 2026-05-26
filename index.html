@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Natalia 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:    #6b7db3;
+    --blue-dk: #4f6090;
+    --blue-lt: #8a9dc5;
+    --blue-bg: #5a6ea0;
+    --white:   #f5f2ee;
+    --white-d: rgba(245,242,238,0.7);
+    --white-s: rgba(245,242,238,0.35);
+    --white-x: rgba(245,242,238,0.12);
+    --correct: #7a9e7e;
+    --present: #c4a86a;
+    --absent:  rgba(245,242,238,0.08);
+  }
+
+  body {
+    font-family: 'Caveat', cursive;
+    background-color: var(--blue);
+    min-height: 100vh;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* Subtle texture overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,0,30,0.12) 0%, transparent 60%);
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 660px; margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center; padding: 28px 0 18px;
+  }
+  .header h1 {
+    font-family: 'Caveat Brush', cursive;
+    font-size: 34px; font-weight: 400;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 rgba(0,0,40,0.15);
+  }
+  .header p {
+    font-size: 16px; color: var(--white-d);
+    margin-top: 6px;
+  }
+  .heart-deco {
+    font-size: 28px; margin-top: 10px;
+    display: inline-block;
+    animation: heartbeat 2s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(0,0,40,0.2));
+  }
+  @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+  /* ── PROGRESS ── */
+  .progress-bar {
+    display: flex; gap: 5px; justify-content: center; margin: 0 0 18px;
+    flex-wrap: wrap;
+  }
+  .prog-dot {
+    width: 28px; height: 5px; border-radius: 3px;
+    background: var(--white-x);
+    transition: background 0.4s;
+  }
+  .prog-dot.done    { background: var(--white-d); }
+  .prog-dot.current { background: var(--white); animation: pulse-bar 1.8s infinite; }
+  @keyframes pulse-bar { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* ── TEXT PANEL ── */
+  .text-panel {
+    background: rgba(0,0,40,0.12);
+    border: 1.5px solid var(--white-s);
+    border-radius: 20px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    font-size: 17px; line-height: 2; color: var(--white-d);
+  }
+  .blank {
+    display: inline-block;
+    background: rgba(0,0,40,0.18);
+    border: 1.5px dashed var(--white-s);
+    border-radius: 7px;
+    padding: 0 7px; margin: 0 2px;
+    font-family: 'Caveat', cursive;
+    font-size: 15px; letter-spacing: 3px; color: var(--white-s);
+    vertical-align: middle; white-space: nowrap;
+  }
+  .blank.solved {
+    background: rgba(0,0,40,0.25);
+    border-color: var(--white);
+    border-style: solid;
+    color: var(--white);
+    font-size: 17px; letter-spacing: 1px;
+    font-weight: 700;
+    animation: pop-in 0.45s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  @keyframes pop-in {
+    0%{transform:scale(0.6);opacity:0} 100%{transform:scale(1);opacity:1}
+  }
+
+  /* ── GAME SECTION ── */
+  .game-section {
+    background: rgba(0,0,40,0.10);
+    border: 1.5px solid var(--white-s);
+    border-radius: 20px;
+    padding: 20px 14px 18px;
+    margin-bottom: 16px;
+  }
+
+  .word-hint {
+    text-align: center; font-size: 15px; color: var(--white-d);
+    letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .word-hint span { color: var(--white); font-weight: 700; }
+
+  /* ── GRID ── */
+  .grid-wrapper { display: flex; justify-content: center; margin-bottom: 16px; }
+  .grid { display: flex; flex-direction: column; gap: 5px; }
+  .grid-row { display: flex; gap: 5px; }
+  .cell {
+    width: 46px; height: 46px;
+    border: 2px solid var(--white-s);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Caveat Brush', cursive;
+    font-size: 22px; font-weight: 400;
+    color: var(--white); text-transform: uppercase;
+    background: rgba(0,0,40,0.10);
+    user-select: none;
+    transition: border-color 0.15s, background 0.25s;
+  }
+  .cell.active-col { border-color: var(--white); background: rgba(0,0,40,0.18); }
+  .cell.correct { background: var(--correct); border-color: #9dc4a2; color: #fff; }
+  .cell.present { background: var(--present); border-color: #e0c48a; color: #fff; }
+  .cell.absent  { background: var(--absent);  border-color: var(--white-x); color: var(--white-d); }
+
+  .cell.flip   { animation: flip 0.38s ease forwards; }
+  @keyframes flip { 0%{transform:rotateX(0)} 45%{transform:rotateX(90deg)} 100%{transform:rotateX(0)} }
+  .cell.shake  { animation: shake 0.38s ease; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-5px)} 40%,80%{transform:translateX(5px)} }
+  .cell.bounce { animation: bounce 0.28s ease; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+  /* ── KEYBOARD ── */
+  .keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .kb-row { display: flex; gap: 5px; }
+  .key {
+    min-width: 30px; height: 44px; padding: 0 5px;
+    border-radius: 8px; border: 1.5px solid var(--white-s);
+    cursor: pointer;
+    font-family: 'Caveat', cursive;
+    font-size: 16px; font-weight: 700;
+    text-transform: uppercase; color: var(--white);
+    background: rgba(0,0,40,0.15);
+    transition: all 0.15s;
+  }
+  .key:hover  { background: rgba(0,0,40,0.30); transform: translateY(-1px); }
+  .key:active { transform: scale(0.95); }
+  .key.wide   { min-width: 50px; font-size: 13px; }
+  .key.correct { background: var(--correct); border-color: #9dc4a2; }
+  .key.present { background: var(--present); border-color: #e0c48a; }
+  .key.absent  { background: rgba(0,0,40,0.35); border-color: transparent; color: var(--white-d); }
+
+  /* ── MSG & BTN ── */
+  .msg-bar {
+    text-align: center; min-height: 22px; font-size: 16px;
+    color: var(--white); margin-bottom: 10px;
+  }
+  .btn-next {
+    display: block; margin: 14px auto 0;
+    padding: 10px 34px; border-radius: 50px;
+    background: rgba(0,0,40,0.18);
+    border: 1.5px solid var(--white-s);
+    color: var(--white); font-family: 'Caveat', cursive;
+    font-size: 18px; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .btn-next:hover    { background: rgba(0,0,40,0.35); transform: translateY(-1px); }
+  .btn-next:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+  /* ── FINAL ── */
+  .final-panel {
+    display: none;
+    background: rgba(0,0,40,0.12);
+    border: 1.5px solid var(--white-s);
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .final-panel h2 {
+    font-family: 'Caveat Brush', cursive;
+    font-size: 28px; color: var(--white); margin-bottom: 6px;
+  }
+  .final-panel > p { font-size: 16px; color: var(--white-d); margin-bottom: 20px; }
+  .final-text {
+    font-size: 17px; line-height: 2; color: var(--white-d);
+    text-align: left;
+  }
+  .final-word {
+    color: var(--white); font-weight: 700;
+    border-bottom: 1.5px solid var(--white-s);
+  }
+  .big-heart {
+    font-size: 52px; margin: 10px 0;
+    animation: heartbeat 2s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 3px 6px rgba(0,0,40,0.25));
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Para Natalia</h1>
+    <p>Descubre las palabras escondidas en el mensaje</p>
+    <div class="heart-deco">🤍</div>
+  </div>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="text-panel" id="textPanel"></div>
+
+  <div class="game-section" id="gameSection">
+    <div class="word-hint" id="wordHint"></div>
+    <div class="msg-bar" id="msgBar"></div>
+    <div class="grid-wrapper"><div class="grid" id="grid"></div></div>
+    <div class="keyboard" id="keyboard"></div>
+    <button class="btn-next" id="btnNext" disabled onclick="nextWord()">Siguiente palabra →</button>
+  </div>
+
+  <div class="final-panel" id="finalPanel">
+    <div class="big-heart">🤍</div>
+    <h2>¡Lo lograste!</h2>
+    <p>Aquí está el mensaje completo para ti, Natalia:</p>
+    <div class="final-text" id="finalText"></div>
+    <div class="big-heart" style="margin-top:18px;">💙</div>
+  </div>
+
+</div>
+<script>
+const WORDS = [
+  { word: "BONITO",    norm: "BONITO"    },
+  { word: "SEGURO",    norm: "SEGURO"    },
+  { word: "AZUL",      norm: "AZUL"      },
+  { word: "PAZ",       norm: "PAZ"       },
+  { word: "ALEGRÍA",   norm: "ALEGRIA"   },
+  { word: "MAGIA",     norm: "MAGIA"     },
+  { word: "PASIÓN",    norm: "PASION"    },
+  { word: "SUEÑO",     norm: "SUENO"     },
+  { word: "AMOR",      norm: "AMOR"      },
+  { word: "CALMA",     norm: "CALMA"     },
+  { word: "FUERTE",    norm: "FUERTE"    },
+  { word: "DULCE",     norm: "DULCE"     },
+  { word: "BRAVA",     norm: "BRAVA"     },
+  { word: "DIVERSIÓN", norm: "DIVERSION" }
+];
+
+const MAX_TRIES = 6;
+const KB = [
+  ['Q','W','E','R','T','Y','U','I','O','P'],
+  ['A','S','D','F','G','H','J','K','L','Ñ'],
+  ['ENTER','Z','X','C','V','B','N','M','⌫']
+];
+
+function normalize(s) {
+  return s.toUpperCase()
+    .replace(/Á/g,'A').replace(/É/g,'E').replace(/Í/g,'I')
+    .replace(/Ó/g,'O').replace(/Ú/g,'U').replace(/Ü/g,'U');
+}
+
+let cur=0, curRow=0, curCol=0, curGuess=[], over=false, keyColors={};
+let solved = new Array(WORDS.length).fill(null);
+let grid=[];
+
+function blanks(w){ return Array.from(w).map(c=>c===' '?' ':'_').join(' '); }
+
+function textHTML(hi){
+  const w=i=>{
+    if(solved[i]!==null) return `<span class="blank solved">${WORDS[i].word}</span>`;
+    if(i===hi) return `<span class="blank" style="border-color:rgba(245,242,238,0.8);background:rgba(0,0,40,0.25);color:rgba(245,242,238,0.9);">${blanks(WORDS[i].word)}</span>`;
+    return `<span class="blank">${blanks(WORDS[i].word)}</span>`;
+  };
+  return `Natalia, contigo todo se siente más ${w(0)}. Eres mi lugar ${w(1)}, la tranquilidad después de cualquier día difícil, como un cielo ${w(2)} lleno de ${w(3)}.<br><br>
+Llegaste a mi vida trayendo ${w(4)}, convirtiendo lo simple en ${w(5)} y cada momento en algo especial. Entre nosotros hay ${w(6)}, pero también un ${w(7)} que poco a poco construimos juntos, con ${w(8)}, confianza y mucha ${w(9)}.<br><br>
+Amo nuestra ${w(13)}, las risas tontas, las conversaciones eternas y hasta tus momentos de chica ${w(12)}, porque incluso así sigues siendo la persona más ${w(11)} para mí.<br><br>
+Y aunque a veces la vida se ponga difícil, lo nuestro siempre será ${w(10)}, porque cuando estoy contigo siento que tengo todo lo que necesito. 💙`;
+}
+
+function finalHTML(){
+  const w=i=>`<span class="final-word">${WORDS[i].word}</span>`;
+  return `Natalia, contigo todo se siente más ${w(0)}. Eres mi lugar ${w(1)}, la tranquilidad después de cualquier día difícil, como un cielo ${w(2)} lleno de ${w(3)}.<br><br>
+Llegaste a mi vida trayendo ${w(4)}, convirtiendo lo simple en ${w(5)} y cada momento en algo especial. Entre nosotros hay ${w(6)}, pero también un ${w(7)} que poco a poco construimos juntos, con ${w(8)}, confianza y mucha ${w(9)}.<br><br>
+Amo nuestra ${w(13)}, las risas tontas, las conversaciones eternas y hasta tus momentos de chica ${w(12)}, porque incluso así sigues siendo la persona más ${w(11)} para mí.<br><br>
+Y aunque a veces la vida se ponga difícil, lo nuestro siempre será ${w(10)}, porque cuando estoy contigo siento que tengo todo lo que necesito. 💙`;
+}
+
+function buildProgress(){
+  const bar=document.getElementById('progressBar');
+  bar.innerHTML='';
+  WORDS.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='prog-dot'+(solved[i]!==null?' done':i===cur?' current':'');
+    bar.appendChild(d);
+  });
+}
+
+function buildGrid(){
+  const len=WORDS[cur].norm.length;
+  const g=document.getElementById('grid'); g.innerHTML=''; grid=[];
+  for(let r=0;r<MAX_TRIES;r++){
+    const row=document.createElement('div'); row.className='grid-row';
+    grid[r]=[];
+    for(let c=0;c<len;c++){
+      const cell=document.createElement('div'); cell.className='cell';
+      row.appendChild(cell); grid[r][c]=cell;
+    }
+    g.appendChild(row);
+  }
+}
+
+function buildKB(){
+  const kb=document.getElementById('keyboard'); kb.innerHTML='';
+  KB.forEach(row=>{
+    const r=document.createElement('div'); r.className='kb-row';
+    row.forEach(k=>{
+      const btn=document.createElement('button');
+      btn.className='key'+(k.length>1?' wide':'');
+      btn.textContent=k; btn.dataset.key=k;
+      const col=keyColors[k]; if(col) btn.classList.add(col);
+      btn.onclick=()=>handleKey(k); r.appendChild(btn);
+    });
+    kb.appendChild(r);
+  });
+}
+
+function initGame(idx){
+  cur=idx; curRow=0; curCol=0; curGuess=[]; over=false; keyColors={};
+  document.getElementById('textPanel').innerHTML=textHTML(cur);
+  buildProgress(); buildGrid(); buildKB();
+  document.getElementById('wordHint').innerHTML=
+    `Palabra <span>${cur+1}</span> de <span>${WORDS.length}</span> · <span>${WORDS[cur].word.length} letras</span>`;
+  document.getElementById('msgBar').textContent='';
+  document.getElementById('btnNext').disabled=true;
+}
+
+function setMsg(txt,col){ const el=document.getElementById('msgBar'); el.textContent=txt; el.style.color=col||'var(--white)'; }
+
+function handleKey(k){
+  if(over) return;
+  const len=WORDS[cur].norm.length;
+  if(k==='⌫'||k==='BACKSPACE'){
+    if(curCol>0){ curCol--; curGuess.pop(); grid[curRow][curCol].textContent=''; grid[curRow][curCol].classList.remove('active-col'); }
+    return;
+  }
+  if(k==='ENTER'){ submitGuess(); return; }
+  if(curCol<len && /^[A-ZÁÉÍÓÚÜÑ]$/i.test(k)){
+    const l=k.toUpperCase(); curGuess.push(l);
+    const cell=grid[curRow][curCol];
+    cell.textContent=l; cell.classList.add('active-col','bounce');
+    setTimeout(()=>cell.classList.remove('bounce','active-col'),280);
+    curCol++;
+  }
+}
+
+function submitGuess(){
+  const len=WORDS[cur].norm.length;
+  if(curCol<len){ shakeRow(curRow); setMsg('Faltan letras...','#e0c48a'); return; }
+  const guessNorm=normalize(curGuess.join(''));
+  const target=WORDS[cur].norm;
+  const result=Array(len).fill('absent');
+  const tArr=target.split(''), gArr=guessNorm.split('');
+  const usedT=Array(len).fill(false), usedG=Array(len).fill(false);
+  for(let i=0;i<len;i++) if(gArr[i]===tArr[i]){ result[i]='correct'; usedT[i]=usedG[i]=true; }
+  for(let i=0;i<len;i++){
+    if(usedG[i]) continue;
+    for(let j=0;j<len;j++){
+      if(usedT[j]) continue;
+      if(normalize(gArr[i])===normalize(tArr[j])){ result[i]='present'; usedT[j]=usedG[i]=true; break; }
+    }
+  }
+  const row=curRow;
+  result.forEach((res,i)=>{
+    setTimeout(()=>{
+      const cell=grid[row][i];
+      cell.classList.add('flip');
+      setTimeout(()=>cell.classList.add(res),190);
+      const kl=curGuess[i], prev=keyColors[kl];
+      if(res==='correct') keyColors[kl]='correct';
+      else if(res==='present'&&prev!=='correct') keyColors[kl]='present';
+      else if(!prev) keyColors[kl]='absent';
+      if(i===len-1) setTimeout(()=>buildKB(),120);
+    },i*120);
+  });
+  const won=result.every(r=>r==='correct');
+  setTimeout(()=>{
+    if(won){
+      solved[cur]=WORDS[cur].word;
+      document.getElementById('textPanel').innerHTML=textHTML(cur);
+      setMsg('¡Encontraste la palabra! 🤍');
+      over=true;
+      if(solved.every(v=>v!==null)) setTimeout(showFinal,900);
+      else document.getElementById('btnNext').disabled=false;
+    } else {
+      curRow++; curCol=0; curGuess=[];
+      if(curRow>=MAX_TRIES){
+        setMsg(`Era: ${WORDS[cur].word}`,'#e08080');
+        over=true; solved[cur]=WORDS[cur].word;
+        document.getElementById('textPanel').innerHTML=textHTML(cur);
+        if(solved.every(v=>v!==null)) setTimeout(showFinal,1100);
+        else document.getElementById('btnNext').disabled=false;
+      }
+    }
+  },len*120+280);
+}
+
+function shakeRow(r){ grid[r].forEach(c=>{ c.classList.add('shake'); setTimeout(()=>c.classList.remove('shake'),400); }); }
+
+function nextWord(){
+  let next=cur+1;
+  while(next<WORDS.length&&solved[next]!==null) next++;
+  if(next<WORDS.length) initGame(next); else showFinal();
+}
+
+function showFinal(){
+  document.getElementById('gameSection').style.display='none';
+  document.getElementById('textPanel').style.display='none';
+  document.getElementById('progressBar').style.display='none';
+  const fp=document.getElementById('finalPanel');
+  fp.style.display='block';
+  document.getElementById('finalText').innerHTML=finalHTML();
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter') handleKey('ENTER');
+  else if(e.key==='Backspace') handleKey('BACKSPACE');
+  else if(/^[a-záéíóúüñA-ZÁÉÍÓÚÜÑ]$/.test(e.key)) handleKey(e.key.toUpperCase());
+});
+
+initGame(0);
+</script>
+</body>
+</html>
